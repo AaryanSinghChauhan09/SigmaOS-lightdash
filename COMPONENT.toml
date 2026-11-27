@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-lightdash"
+version = "0.1.0"
+category = "bi-analytics"
+description = "Lightdash metric and explore management for SigmaOS"
