@@ -74,4 +74,50 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(LightdashError::InvalidDefinition(_))));
     }
+
+    #[test]
+    fn test_metric_fields_preserved_aaa() {
+        // Arrange / Act
+        let m = LightdashMetric::new("m1", "Label", MetricType::Average, "price").unwrap();
+        // Assert
+        assert_eq!(m.field, "price");
+        assert_eq!(m.label, "Label");
+        assert_eq!(m.metric_type, MetricType::Average);
+    }
+
+    #[test]
+    fn test_filter_by_type_multiple_matches_aaa() {
+        // Arrange
+        let mut mgr = LightdashManager::new();
+        mgr.add_metric(LightdashMetric::new("a", "A", MetricType::Sum, "x").unwrap());
+        mgr.add_metric(LightdashMetric::new("b", "B", MetricType::Sum, "y").unwrap());
+        mgr.add_metric(LightdashMetric::new("c", "C", MetricType::Min, "z").unwrap());
+        // Act / Assert
+        assert_eq!(mgr.filter_by_type(&MetricType::Sum).len(), 2);
+        assert_eq!(mgr.filter_by_type(&MetricType::Max).len(), 0);
+    }
+
+    #[test]
+    fn test_metric_type_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(MetricType::Count, MetricType::Count);
+        assert_ne!(MetricType::Min, MetricType::Max);
+    }
+
+    #[test]
+    fn test_empty_manager_metric_not_found_aaa() {
+        // Arrange
+        let mgr = LightdashManager::new();
+        // Act / Assert
+        assert!(matches!(mgr.get_metric("none"), Err(LightdashError::MetricNotFound(_))));
+    }
+
+    #[test]
+    fn test_all_metric_types_accepted_aaa() {
+        // Arrange / Act / Assert
+        for t in [MetricType::Count, MetricType::Sum, MetricType::Average, MetricType::Min, MetricType::Max] {
+            assert!(LightdashMetric::new("m", "L", t, "f").is_ok());
+        }
+    }
+
 }
