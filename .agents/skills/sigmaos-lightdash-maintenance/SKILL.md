@@ -1,6 +1,6 @@
 ---
 name: sigmaos-lightdash-maintenance
-description: Maintain SigmaOS-lightdash (system): Lightdash metric and explore management for SigmaOS
+description: "Maintain SigmaOS-lightdash (system): Lightdash metric and explore management for SigmaOS"
 ---
 
 # SigmaOS-lightdash Maintenance & Parity Skill
