@@ -4,7 +4,7 @@ Lightdash metric and explore management for SigmaOS
 
 ## Overview
 
-`SigmaOS-lightdash` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-lightdash` — Lightdash metric and explore management for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
