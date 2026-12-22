@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "bi-analytics"
 description = "Lightdash metric and explore management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-lightdash"]
+depends_on = []
+
 [maturity]
 status = "implemented"

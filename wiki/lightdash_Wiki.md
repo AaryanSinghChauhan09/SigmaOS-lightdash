@@ -6,7 +6,7 @@ Lightdash metric and explore management for SigmaOS
 
 SigmaOS-lightdash is a SigmaOS component. **Category:** bi-analytics
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-lightdash`
 
 **Depends on:** (none)
 
